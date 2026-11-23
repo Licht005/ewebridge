@@ -1,0 +1,11 @@
+torch
+transformers
+peft
+bitsandbytes
+accelerate
+sentencepiece
+sacrebleu
+datasets
+pandas
+google-genai
+huggingface_hub
