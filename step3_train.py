@@ -117,7 +117,7 @@ def run(name, seed, res, sc, hum, val):
 if __name__ == '__main__':
     sc = pd.read_csv(f'{D}/scored.csv')
     sc = sc[sc.id >= SKIP]
-    hum, val = pd.read_csv(f'{D}/human_train.csv'), pd.read_csv(f'{D}/human_val.csv')
+    hum, val = pd.read_csv(f'{D}/human_train.csv').drop_duplicates('ee'), pd.read_csv(f'{D}/human_val.csv')
     f = f'{D}/results.csv'
     res = pd.read_csv(f) if os.path.exists(f) else pd.DataFrame(columns=['run', 'seed'])
     plan = [(n, 0) for n in ('zeroshot', 'human', *CUTS)]
