@@ -97,7 +97,7 @@ Publish: `HF_USER=your_username python step5_publish.py`.
 ## Notes
  
 - Generation used the Gemini free tier. The daily quota means `step1_generate.py` needs a few days of reruns.
-- Pairs with id below 80 are dropped from training in `step3_train.py` because they came from an earlier test run with a weaker model.
+- Pairs with id below 80 are excluded from training because they came from an earlier test run with a different model (Gemini 3.1 Flash-Lite).
 - Cutoff 30 was narrowly the best cutoff on validation with one seed, so it is the one run with extra seeds and scaling.
 - The verifier (NLLB-600M) is also the base model being fine-tuned, which may be one reason the filter does not help.
 - `step4_evaluate.py bootstrap` gives p-values on seed 0. The confidence intervals in the paper average over all seeds and come from the notebook.
