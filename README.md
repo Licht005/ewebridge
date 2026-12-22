@@ -14,7 +14,7 @@ Ewe has little human-verified parallel text. This project tests whether English-
 ## Method
  
 1. Take the human-verified pairs from [Ghana-NLP/EWE_ENGLISH_PARALLEL_TEXT](https://huggingface.co/datasets/Ghana-NLP/EWE_ENGLISH_PARALLEL_TEXT). After removing duplicates, 3,156 pairs are used for training and 300 for validation.
-2.Generate 16,720 candidate Ewe translations of Tatoeba sentences with Gemini 3.8 Flash (the first 80 came from an earlier test run and are not used in training).
+2. Generate 16,720 candidate Ewe translations of Tatoeba sentences with Gemini 3.8 Flash (the first 80 came from an earlier test run and are not used in training).
 3. Back-translate each Ewe sentence to English with NLLB-200-distilled-600M and score it against the original English with chrF++.
 4. Keep pairs above a cutoff (30, 50 or 60), and compare with an unfiltered control. Each condition uses 5,000 pairs.
 5. Fine-tune NLLB-200-distilled-600M with QLoRA (4-bit NF4, LoRA r=16, alpha=32) in two stages: synthetic pairs, then human pairs plus 500 replayed synthetic pairs. Training is bidirectional.
@@ -69,6 +69,7 @@ Some sentences contain both. Repairing them raises English to Ewe chrF++ by abou
 | `ewebridge_figures.py` | Figures for the paper |
 | `demo/` | Gradio app for the Space |
 | `model_card.md` | Model card pushed to Hugging Face |
+| `audit_ratings_public.csv` | Audit ratings, without the sentence text |
  
 ## Run
  
@@ -115,7 +116,4 @@ Publish: `HF_USER=your_username python step5_publish.py`.
  
 ## Author
  
-Lucas Woedem Kpatah
- 
-
 Lucas Woedem Kpatah
